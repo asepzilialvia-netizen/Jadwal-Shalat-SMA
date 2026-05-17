@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width,
+initial-scale=1.0,
+maximum-scale=1.0,
+user-scalable=no">
+
+<meta name="theme-color"
+content="#0f172a">
+
+<title>Jadwal Shalat Astronomi Akurat</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+html,body{
+width:100%;
+overflow-x:hidden;
+}
+
+body{
+
+font-family:Arial,sans-serif;
+
+background:
+linear-gradient(
+rgba(5,10,25,0.72),
+rgba(5,10,25,0.90)
+),
+url('https://images.unsplash.com/photo-1564769625905-50e93615e769?q=80&w=1200&auto=format&fit=crop');
+
+background-size:cover;
+background-position:center;
+background-repeat:no-repeat;
+
+color:white;
+
+min-height:100vh;
+
+padding:16px;
+
+-webkit-tap-highlight-color:transparent;
+
+}
+
+/* SPLASH */
+
+#splash{
+
+position:fixed;
+top:0;
+left:0;
+
+width:100%;
+height:100%;
+
+background:#0f172a;
+
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+
+z-index:9999;
+
+animation:fadeOut 1s forwards;
+animation-delay:3s;
+
+}
+
+/* LOGO */
+
+.logo{
+
+width:95px;
+height:95px;
+
+border-radius:50%;
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+background:
+linear-gradient(135deg,#2563eb,#38bdf8);
+
+box-shadow:
+0 0 20px rgba(37,99,235,0.6),
+0 0 40px rgba(56,189,248,0.3);
+
+animation:pulse 2s infinite alternate;
+
+overflow:hidden;
+
+margin-bottom:16px;
+
+}
+
+.logo img{
+
+width:78px;
+height:78px;
+
+object-fit:cover;
+
+border-radius:50%;
+
+background:white;
+
+padding:4px;
+
+}
+
+#splash h2{
+
+margin-top:6px;
+
+font-size:28px;
+
+font-weight:bold;
+
+text-align:center;
+
+}
+
+#splash p{
+
+margin-top:10px;
+
+color:#93c5fd;
+
+font-size:15px;
+
+text-align:center;
+
+}
+
+@keyframes pulse{
+
+from{
+transform:scale(1);
+}
+
+to{
+transform:scale(1.06);
+}
+
+}
+
+@keyframes fadeOut{
+
+to{
+opacity:0;
+visibility:hidden;
+}
+
+}
+
+/* HEADER */
+
+h1{
+
+text-align:center;
+
+font-size:clamp(20px,5vw,34px);
+
+font-weight:bold;
+
+line-height:1.2;
+
+padding:0 10px;
+
+margin-top:10px;
+
+text-shadow:
+0 0 10px rgba(0,0,0,0.4);
+
+}
+
+/* JAM */
+
+.jam{
+
+font-size:clamp(54px,15vw,88px);
+
+font-weight:bold;
+
+text-align:center;
+
+margin-top:18px;
+
+letter-spacing:2px;
+
+color:white;
+
+text-shadow:
+0 0 10px rgba(56,189,248,0.7),
+0 0 22px rgba(37,99,235,0.4);
+
+filter:drop-shadow(
+0 0 15px rgba(255,255,255,0.35)
+);
+
+}
+
+/* INFO */
+
+.tanggal,
+.lokasi{
+
+text-align:center;
+
+margin-top:10px;
+
+font-size:18px;
+
+color:#dbeafe;
+
+}
+
+/* GRID */
+
+.grid{
+
+display:grid;
+
+grid-template-columns:repeat(3,1fr);
+
+gap:10px;
+
+margin-top:26px;
+
+}
+
+/* CARD */
+
+.box{
+
+background:rgba(255,255,255,0.08);
+
+backdrop-filter:blur(16px);
+
+-webkit-backdrop-filter:blur(16px);
+
+padding:16px 10px;
+
+border-radius:20px;
+
+text-align:center;
+
+border:1px solid rgba(255,255,255,0.06);
+
+box-shadow:
+0 5px 15px rgba(0,0,0,0.22);
+
+transition:all 0.4s ease;
+
+}
+
+.box h2{
+
+font-size:30px;
+
+margin-bottom:6px;
+
+}
+
+.box p{
+
+font-size:16px;
+
+color:#eff6ff;
+
+}
+
+/* ACTIVE */
+
+.active-prayer{
+
+background:
+linear-gradient(
+135deg,
+#16a34a,
+#22c55e
+) !important;
+
+box-shadow:
+0 0 18px rgba(34,197,94,0.45);
+
+transform:scale(1.02);
+
+animation:pulsePrayer 1.5s infinite;
+
+}
+
+@keyframes pulsePrayer{
+
+0%{
+transform:scale(1);
+}
+
+50%{
+transform:scale(1.03);
+}
+
+100%{
+transform:scale(1);
+}
+
+}
+
+/* STATUS */
+
+.status-box{
+
+margin-top:24px;
+
+background:
+linear-gradient(
+180deg,
+rgba(15,23,42,0.96),
+rgba(30,41,59,0.94)
+);
+
+padding:24px;
+
+border-radius:24px;
+
+border:1px solid rgba(255,255,255,0.05);
+
+box-shadow:
+0 5px 18px rgba(0,0,0,0.28);
+
+}
+
+.current-prayer{
+
+font-size:24px;
+
+font-weight:bold;
+
+color:#22c55e;
+
+margin-bottom:12px;
+
+text-align:center;
+
+}
+
+.next-prayer{
+
+font-size:19px;
+
+line-height:1.7;
+
+color:#60a5fa;
+
+text-align:center;
+
+}
+
+/* MOBILE */
+
+@media(max-width:480px){
+
+body{
+padding:14px;
+}
+
+h1{
+font-size:18px;
+}
+
+.grid{
+gap:8px;
+}
+
+.box{
+padding:12px 8px;
+border-radius:16px;
+}
+
+.box h2{
+font-size:22px;
+}
+
+.box p{
+font-size:14px;
+}
+
+.status-box{
+padding:18px;
+}
+
+.current-prayer{
+font-size:20px;
+}
+
+.next-prayer{
+font-size:16px;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- SPLASH -->
+
+<div id="splash">
+
+<div class="logo">
+
+<img
+src="https://i.ibb.co.com/0y2Zv7p4/logo.png"
+alt="Logo">
+
+</div>
+
+<h2>JADWAL SHALAT</h2>
+
+<p>SMA ISLAM AS-SALSABILA</p>
+
+</div>
+
+<h1>SMA ISLAM AS-SALSABILA</h1>
+
+<div class="jam" id="jam">
+00:00:00
+</div>
+
+<div class="tanggal" id="tanggal">
+Memuat tanggal...
+</div>
+
+<div class="tanggal" id="hijriyah">
+Memuat hijriyah...
+</div>
+
+<div class="lokasi" id="lokasi">
+📍 Mendeteksi lokasi...
+</div>
+
+<div class="grid">
+
+<div class="box" id="box-subuh">
+<h2 id="subuh">--:--</h2>
+<p>🌅 Subuh</p>
+</div>
+
+<div class="box" id="box-terbit">
+<h2 id="terbit">--:--</h2>
+<p>☀️ Terbit</p>
+</div>
+
+<div class="box" id="box-dhuha">
+<h2 id="dhuha">--:--</h2>
+<p>🌤️ Dhuha</p>
+</div>
+
+<div class="box" id="box-dzuhur">
+<h2 id="dzuhur">--:--</h2>
+<p>🕌 Dzuhur</p>
+</div>
+
+<div class="box" id="box-asar">
+<h2 id="asar">--:--</h2>
+<p>🌇 Asar</p>
+</div>
+
+<div class="box" id="box-maghrib">
+<h2 id="maghrib">--:--</h2>
+<p>🌙 Maghrib</p>
+</div>
+
+<div class="box" id="box-isya">
+<h2 id="isya">--:--</h2>
+<p>✨ Isya</p>
+</div>
+
+<div class="box" id="box-malam">
+<h2 id="malam">--:--</h2>
+<p>🌌 Tengah Malam</p>
+</div>
+
+<div class="box" id="box-imsak">
+<h2 id="imsak">--:--</h2>
+<p>🌙 Imsak</p>
+</div>
+
+</div>
+
+<div class="status-box">
+
+<div class="current-prayer"
+id="currentPrayer">
+
+🟢 Sekarang: -
+
+</div>
+
+<div class="next-prayer"
+id="nextPrayerText">
+
+Berikutnya: -
+
+</div>
+
+</div>
+
+<script src="https://praytimes.org/code/v2/js/PrayTimes.js"></script>
+
+<script>
+
+/* JAM */
+
+function updateJam(){
+
+let d = new Date();
+
+let h = String(d.getHours()).padStart(2,'0');
+let m = String(d.getMinutes()).padStart(2,'0');
+let s = String(d.getSeconds()).padStart(2,'0');
+
+document.getElementById("jam").innerHTML =
+h + ":" + m + ":" + s;
+
+}
+
+setInterval(updateJam,1000);
+
+updateJam();
+
+/* TANGGAL */
+
+function updateTanggal(){
+
+let d = new Date();
+
+let hari = [
+"Minggu","Senin","Selasa",
+"Rabu","Kamis","Jumat","Sabtu"
+];
+
+let bulan = [
+"Januari","Februari","Maret",
+"April","Mei","Juni",
+"Juli","Agustus","September",
+"Oktober","November","Desember"
+];
+
+document.getElementById("tanggal").innerHTML =
+`${hari[d.getDay()]}, ${d.getDate()} ${bulan[d.getMonth()]} ${d.getFullYear()}`;
+
+}
+
+updateTanggal();
+
+/* HIJRIYAH INDONESIA */
+
+function updateHijriyah(){
+
+const bulanHijriyah = [
+"Muharram",
+"Safar",
+"Rabiul Awal",
+"Rabiul Akhir",
+"Jumadil Awal",
+"Jumadil Akhir",
+"Rajab",
+"Sya'ban",
+"Ramadhan",
+"Syawal",
+"Dzulqa'dah",
+"Dzulhijjah"
+];
+
+let today = new Date();
+
+/* KOREKSI INDONESIA */
+
+today.setDate(today.getDate() - 1);
+
+let formatter =
+new Intl.DateTimeFormat(
+'id-ID-u-ca-islamic',
+{
+day:'numeric',
+month:'numeric',
+year:'numeric'
+}
+);
+
+let parts =
+formatter.formatToParts(today);
+
+let hari = "";
+let bulan = "";
+let tahun = "";
+
+parts.forEach(p=>{
+
+if(p.type==="day") hari = p.value;
+
+if(p.type==="month") bulan = p.value;
+
+if(p.type==="year") tahun = p.value;
+
+});
+
+bulan = parseInt(bulan)-1;
+
+document.getElementById("hijriyah").innerHTML =
+`${hari} ${bulanHijriyah[bulan]} ${tahun} H`;
+
+}
+
+updateHijriyah();
+
+/* TAMBAH MENIT */
+
+function addMinutes(time, mins){
+
+let [h,m]=time.split(':').map(Number);
+
+let d = new Date();
+
+d.setHours(h);
+d.setMinutes(m+mins);
+
+return d.toTimeString().slice(0,5);
+
+}
+
+/* CONVERT */
+
+function toDate(time){
+
+let [h,m]=time.split(":");
+
+let d = new Date();
+
+d.setHours(parseInt(h));
+d.setMinutes(parseInt(m));
+d.setSeconds(0);
+d.setMilliseconds(0);
+
+return d;
+
+}
+
+/* TENGAH MALAM */
+
+function getMiddleOfNight(maghrib,subuh){
+
+let maghribDate = toDate(maghrib);
+
+let subuhDate = toDate(subuh);
+
+subuhDate.setDate(subuhDate.getDate()+1);
+
+let middle = new Date(
+(maghribDate.getTime()+subuhDate.getTime())/2
+);
+
+let h = String(middle.getHours()).padStart(2,'0');
+let m = String(middle.getMinutes()).padStart(2,'0');
+
+return h + ":" + m;
+
+}
+
+/* GPS */
+
+async function getLocation(){
+
+const lokasi =
+document.getElementById("lokasi");
+
+if(!navigator.geolocation){
+
+lokasi.innerHTML =
+"❌ GPS tidak didukung";
+
+loadPrayer(-6.157819,106.5207801);
+
+return;
+
+}
+
+navigator.geolocation.getCurrentPosition(
+
+async(position)=>{
+
+let lat = position.coords.latitude;
+let lon = position.coords.longitude;
+
+try{
+
+let response = await fetch(
+`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}&accept-language=id`
+);
+
+let data = await response.json();
+
+let desa =
+data.address.village ||
+data.address.suburb ||
+data.address.hamlet ||
+data.address.neighbourhood ||
+"";
+
+let kabupaten =
+data.address.county ||
+data.address.city ||
+data.address.town ||
+"Lokasi Aktif";
+
+if(desa !== ""){
+
+lokasi.innerHTML =
+`📍 ${desa}, ${kabupaten}`;
+
+}else{
+
+lokasi.innerHTML =
+`📍 ${kabupaten}`;
+
+}
+
+}catch(e){
+
+lokasi.innerHTML =
+"📍 Lokasi Aktif";
+
+}
+
+loadPrayer(lat,lon);
+
+},
+
+()=>{
+
+lokasi.innerHTML =
+"❌ Lokasi gagal";
+
+loadPrayer(-6.157819,106.5207801);
+
+},
+
+{
+enableHighAccuracy:true,
+timeout:15000,
+maximumAge:0
+}
+
+);
+
+}
+
+/* DATA */
+
+let prayerList = [];
+let globalTimes = {};
+
+function loadPrayer(lat,lon){
+
+let prayTimes =
+new PrayTimes('MWL');
+
+prayTimes.adjust({
+
+fajr:20,
+isha:18,
+asr:'Standard'
+
+});
+
+let date = new Date();
+
+let timezone =
+-new Date().getTimezoneOffset()/60;
+
+let times =
+prayTimes.getTimes(
+date,
+[lat,lon],
+timezone,
+'auto',
+'24h'
+);
+
+globalTimes = times;
+
+/* TAMPILKAN */
+
+document.getElementById("imsak").innerHTML =
+addMinutes(times.fajr,-10);
+
+document.getElementById("subuh").innerHTML =
+times.fajr;
+
+document.getElementById("terbit").innerHTML =
+times.sunrise;
+
+document.getElementById("dhuha").innerHTML =
+addMinutes(times.sunrise,28);
+
+document.getElementById("dzuhur").innerHTML =
+times.dhuhr;
+
+document.getElementById("asar").innerHTML =
+times.asr;
+
+document.getElementById("maghrib").innerHTML =
+times.maghrib;
+
+document.getElementById("isya").innerHTML =
+times.isha;
+
+document.getElementById("malam").innerHTML =
+getMiddleOfNight(
+times.maghrib,
+times.fajr
+);
+
+prayerList = [
+
+["Subuh",times.fajr],
+
+["Terbit",times.sunrise],
+
+["Dhuha",
+addMinutes(times.sunrise,28)
+],
+
+["Dzuhur",times.dhuhr],
+
+["Asar",times.asr],
+
+["Maghrib",times.maghrib],
+
+["Isya",times.isha],
+
+["Malam",
+getMiddleOfNight(
+times.maghrib,
+times.fajr
+)
+]
+
+];
+
+updatePrayer();
+
+}
+
+/* STATUS */
+
+function updatePrayer(){
+
+if(prayerList.length===0)return;
+
+let now = new Date();
+
+let current = "Malam";
+
+let nextName = "-";
+let nextTime = "-";
+let nextDate = null;
+
+document.querySelectorAll('.box')
+.forEach(box=>{
+box.classList.remove('active-prayer');
+});
+
+for(let i=0;i<prayerList.length;i++){
+
+let nama = prayerList[i][0];
+
+let waktu = toDate(
+prayerList[i][1]
+);
+
+let nextWaktu;
+
+if(i < prayerList.length-1){
+
+nextWaktu = toDate(
+prayerList[i+1][1]
+);
+
+}else{
+
+nextWaktu = toDate(
+prayerList[0][1]
+);
+
+nextWaktu.setDate(
+nextWaktu.getDate()+1
+);
+
+}
+
+if(
+now >= waktu &&
+now < nextWaktu
+){
+
+current = nama;
+
+}
+
+if(
+now < waktu &&
+nextName === "-"
+){
+
+nextName = nama;
+
+nextTime =
+prayerList[i][1];
+
+nextDate = waktu;
+
+}
+
+}
+
+if(nextName === "-"){
+
+nextName =
+prayerList[0][0];
+
+nextTime =
+prayerList[0][1];
+
+nextDate =
+toDate(
+prayerList[0][1]
+);
+
+nextDate.setDate(
+nextDate.getDate()+1
+);
+
+}
+
+document.getElementById(
+"currentPrayer"
+).innerHTML =
+
+"🟢 Sekarang: " + current;
+
+let diff = nextDate - now;
+
+let jam =
+Math.floor(diff/(1000*60*60));
+
+let menit =
+Math.floor(
+(diff%(1000*60*60))
+/
+(1000*60)
+);
+
+let detik =
+Math.floor(
+(diff%(1000*60))
+/
+1000
+);
+
+document.getElementById(
+"nextPrayerText"
+).innerHTML =
+
+"Berikutnya: " +
+
+nextName +
+
+" (" + nextTime + ")" +
+
+`
+<div style="
+font-size:14px;
+color:#cbd5e1;
+margin-top:12px;
+">
+
+⏳ ${jam} Jam
+${menit} Menit
+${detik} Detik Lagi
+
+</div>
+`;
+
+let id =
+'box-' +
+current.toLowerCase();
+
+let active =
+document.getElementById(id);
+
+if(active){
+
+active.classList.add(
+'active-prayer'
+);
+
+}
+
+}
+
+setInterval(updatePrayer,1000);
+
+/* SPLASH */
+
+setTimeout(()=>{
+
+document.getElementById(
+"splash"
+).style.display =
+"none";
+
+},3500);
+
+/* START */
+
+getLocation();
+
+</script>
+
+</body>
+</html>
